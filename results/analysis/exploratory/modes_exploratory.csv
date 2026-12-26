@@ -1,0 +1,5 @@
+model,n,identical_score_pct
+phi3-mini,400,81.8
+phi3.5-mini,400,83.5
+qwen2.5-7b,400,48.5
+qwen3-8b,400,74.0

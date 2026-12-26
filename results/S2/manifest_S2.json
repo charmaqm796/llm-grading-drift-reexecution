@@ -1,0 +1,55 @@
+{
+  "preset": "S2",
+  "run": "base",
+  "created_utc": "2026-12-25T14:24:31.357431+00:00",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.27.1",
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "prompt_sha256": {
+    "score": "86ea05cfb966968fa84a22b006edd18767eeea7207cc09d1444a8c2b152ca56d",
+    "justify": "4b73daa556db85ee498bffe8f53ccbf084860d4d2e9b1592e135893bb1299502"
+  },
+  "data_sha256": {
+    "data_all.csv": "798de24f8d7476c109a9690e0700e5bbdcf913d6ecd4b7ec0b2fdab893f1bf29",
+    "control_subset.csv": "574f4997c7e4d1a728e0a739f7d90005148887d54258581dbfe2e09c638d1535"
+  },
+  "arasag_zip_sha256": "875ba6574bf8e3bd6cb007464085973c6be64a281c460ccff409e1e426f96a57",
+  "arasag_empty_excluded": 1,
+  "models": {
+    "qwen2.5-7b": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "commit": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "qwen3-8b": {
+      "repo": "Qwen/Qwen3-8B",
+      "commit": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    "phi3-mini": {
+      "repo": "microsoft/Phi-3-mini-4k-instruct",
+      "commit": "f39ac1d28e925b323eae81227eaba4464caced4e"
+    },
+    "phi3.5-mini": {
+      "repo": "microsoft/Phi-3.5-mini-instruct",
+      "commit": "2fe192450127e6a83f7441aef6e3ca586c338b77"
+    }
+  },
+  "conditions": {
+    "base": {
+      "dtype": "torch.float16",
+      "attn": "sdpa",
+      "device_map": "auto",
+      "batch_size": 1
+    }
+  },
+  "tasks": [
+    [
+      "justify",
+      "subset"
+    ]
+  ]
+}

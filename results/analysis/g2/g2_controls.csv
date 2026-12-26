@@ -1,0 +1,9 @@
+cond,mode,n,identical_raw,decision_changes,models,identical_raw_pct,identical_score_pct
+batch8,justify,1600,1461,3,"phi3-mini, phi3.5-mini, qwen2.5-7b, qwen3-8b",91.3,99.8
+batch8,score,1600,1595,0,"phi3-mini, phi3.5-mini, qwen2.5-7b, qwen3-8b",99.7,99.9
+eager,justify,1600,1074,30,"phi3-mini, phi3.5-mini, qwen2.5-7b, qwen3-8b",67.1,95.1
+eager,score,1600,1593,1,"phi3-mini, phi3.5-mini, qwen2.5-7b, qwen3-8b",99.6,99.8
+fp32,justify,800,631,2,"phi3-mini, phi3.5-mini",78.9,99.5
+fp32,score,800,799,0,"phi3-mini, phi3.5-mini",99.9,99.9
+gpu1,justify,800,800,0,"phi3-mini, phi3.5-mini",100.0,100.0
+gpu1,score,800,800,0,"phi3-mini, phi3.5-mini",100.0,100.0

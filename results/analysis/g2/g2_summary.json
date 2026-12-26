@@ -1,0 +1,10 @@
+{
+  "outputs": 19220,
+  "identical": 19220,
+  "digests_equal": 16,
+  "digests": 16,
+  "clopper_pearson_95": [
+    0.999808,
+    1.0
+  ]
+}

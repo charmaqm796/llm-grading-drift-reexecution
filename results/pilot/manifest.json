@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-24T20:53:59.151407",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.27.1",
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "dtype": "float16",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "batch_size": 1
+  },
+  "prompt_sha256": "86ea05cfb966968fa84a22b006edd18767eeea7207cc09d1444a8c2b152ca56d",
+  "sample_sha256": "14e2631ce5b8304ce2658405b0273127075f78c4a6027a3c3d3e793f76fd81c3",
+  "models": {
+    "phi3-mini": {
+      "repo": "microsoft/Phi-3-mini-4k-instruct",
+      "commit": null
+    },
+    "phi3.5-mini": {
+      "repo": "microsoft/Phi-3.5-mini-instruct",
+      "commit": null
+    }
+  }
+}
