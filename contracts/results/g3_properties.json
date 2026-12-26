@@ -1,0 +1,325 @@
+{
+ "compiler": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+ "optimizer_runs": 200,
+ "evmVersion": "paris",
+ "properties": [
+  {
+   "id": "A1",
+   "property": "Only a registered engine records AI grades, only under an active configuration",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "unregistered address",
+     "expected": "NotEngine",
+     "got": "NotEngine"
+    },
+    {
+     "attempt": "unknown configuration",
+     "expected": "UnknownConfig",
+     "got": "UnknownConfig"
+    },
+    {
+     "attempt": "withdrawn configuration",
+     "expected": "ConfigWithdrawn",
+     "got": "ConfigWithdrawn"
+    },
+    {
+     "attempt": "closed exam",
+     "expected": "ExamClosed",
+     "got": "ExamClosed"
+    },
+    {
+     "attempt": "same answer twice",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "score above maximum",
+     "expected": "ScoreOutOfRange",
+     "got": "ScoreOutOfRange"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "property": "An AI score never becomes official on its own",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "official grade before validation",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "finalise before validation, even after the window",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "appeal before validation",
+     "expected": "BadState",
+     "got": "BadState"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "property": "The grader who validates is not the engine that graded",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "engine address validates its own grade",
+     "expected": "SameAsEngine",
+     "got": "SameAsEngine"
+    },
+    {
+     "attempt": "non-grader validates",
+     "expected": "NotGrader",
+     "got": "NotGrader"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "property": "Only the student files the appeal, within the window, once",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "another address appeals",
+     "expected": "NotStudent",
+     "got": "NotStudent"
+    },
+    {
+     "attempt": "second appeal",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "after the window",
+     "expected": "WindowClosed",
+     "got": "WindowClosed"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "property": "The reviewer is not the grader who validated",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "grader decides the appeal on their own grade",
+     "expected": "SameAsGrader",
+     "got": "SameAsGrader"
+    },
+    {
+     "attempt": "non-reviewer decides",
+     "expected": "NotReviewer",
+     "got": "NotReviewer"
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "property": "A decided or final grade cannot change again",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "second decision",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "grader re-validates",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "admin decides as escalation",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "appeal after finalisation",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "official grade after decision",
+     "expected": "no revert",
+     "got": "no revert"
+    },
+    {
+     "attempt": "value of official grade",
+     "expected": 3,
+     "got": 3
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "property": "Withdrawing the configuration blocks new AI grades but no appeal step",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "new AI grade after withdrawal",
+     "expected": "ConfigWithdrawn",
+     "got": "ConfigWithdrawn"
+    },
+    {
+     "attempt": "file appeal after withdrawal",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "reviewer decides after withdrawal",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "escalate after withdrawal",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "admin decides escalation after withdrawal",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "final state of escalated answer",
+     "expected": "Final",
+     "got": "Final"
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "property": "An irreproducible answer cannot be upheld by its AI score alone",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "mismatching re-execution digest flags the answer",
+     "expected": true,
+     "got": true
+    },
+    {
+     "attempt": "reviewer upholds",
+     "expected": "CannotUpholdIrreproducible",
+     "got": "CannotUpholdIrreproducible"
+    },
+    {
+     "attempt": "reviewer enters own grade",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "matching digest leaves the answer reproducible",
+     "expected": false,
+     "got": false
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "property": "An undecided appeal can be escalated after its deadline, and only the admin decides it",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "escalate before the deadline",
+     "expected": "DecisionTimeNotOver",
+     "got": "DecisionTimeNotOver"
+    },
+    {
+     "attempt": "reviewer decides after the deadline",
+     "expected": "DecisionTimeOver",
+     "got": "DecisionTimeOver"
+    },
+    {
+     "attempt": "another address escalates",
+     "expected": "NotStudent",
+     "got": "NotStudent"
+    },
+    {
+     "attempt": "reviewer decides after escalation",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "non-admin decides escalation",
+     "expected": "NotAdmin",
+     "got": "NotAdmin"
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "property": "The full history of an answer can be rebuilt from events",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "answers rebuilt from events (14)",
+     "expected": 0,
+     "got": 0
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "property": "Admin powers hand over in two steps",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "accept without nomination",
+     "expected": "NotPendingAdmin",
+     "got": "NotPendingAdmin"
+    },
+    {
+     "attempt": "old admin before acceptance",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "old admin after acceptance",
+     "expected": "NotAdmin",
+     "got": "NotAdmin"
+    },
+    {
+     "attempt": "new admin after acceptance",
+     "expected": null,
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "property": "Nothing on-chain reveals the answer text",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "transactions or logs containing the answer text",
+     "expected": 0,
+     "got": 0
+    }
+   ]
+  }
+ ],
+ "scenario": {
+  "answers": 10,
+  "appeals": 3,
+  "withdrawn_with_open_appeals": 2,
+  "all_final": true,
+  "grades": [
+   3,
+   4,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "all_hold": true
+}

@@ -1,0 +1,18 @@
+{
+ "deploy": 1532811,
+ "setRole": 48823,
+ "registerConfig": 47340,
+ "openExam": 48775,
+ "recordAIGrade": 169873,
+ "validate": 56786,
+ "fileAppeal (no re-execution digest)": 35410,
+ "decide (uphold)": 40182,
+ "fileAppeal (mismatching digest)": 37914,
+ "decide (own grade)": 40327,
+ "escalate": 34003,
+ "decideEscalation": 34480,
+ "finalise": 32128,
+ "withdrawConfig": 49505,
+ "path: AI grade + validate + finalise (no appeal)": 258787,
+ "path: AI grade + validate + appeal + decide": 302251
+}

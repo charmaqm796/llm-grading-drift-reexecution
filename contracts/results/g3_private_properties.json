@@ -1,0 +1,296 @@
+{
+ "compiler": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+ "properties": [
+  {
+   "id": "A1",
+   "property": "Only a registered engine records AI grades, only under an active configuration",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "unregistered address",
+     "expected": "NotEngine",
+     "got": "NotEngine"
+    },
+    {
+     "attempt": "unknown configuration",
+     "expected": "UnknownConfig",
+     "got": "UnknownConfig"
+    },
+    {
+     "attempt": "withdrawn configuration",
+     "expected": "ConfigWithdrawn",
+     "got": "ConfigWithdrawn"
+    },
+    {
+     "attempt": "same answer twice",
+     "expected": "BadState",
+     "got": "BadState"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "property": "An AI score never becomes official on its own",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "verify official grade before validation",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "finalise before validation",
+     "expected": "BadState",
+     "got": "BadState"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "property": "The grader who validates is not the engine that graded",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "engine validates own grade",
+     "expected": "SameAsEngine",
+     "got": "SameAsEngine"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "property": "Only the student files the appeal, within the window, once",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "another address",
+     "expected": "NotStudent",
+     "got": "NotStudent"
+    },
+    {
+     "attempt": "second appeal",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "after window",
+     "expected": "WindowClosed",
+     "got": "WindowClosed"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "property": "The reviewer is not the grader who validated",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "grader decides own grade",
+     "expected": "SameAsGrader",
+     "got": "SameAsGrader"
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "property": "A decided or final grade cannot change again",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "second decision",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "grader re-validates",
+     "expected": "BadState",
+     "got": "BadState"
+    },
+    {
+     "attempt": "new grade opens the commitment",
+     "expected": true,
+     "got": true
+    },
+    {
+     "attempt": "old validated grade no longer opens it",
+     "expected": false,
+     "got": false
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "property": "Withdrawal blocks new AI grades but no appeal step",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "new AI grade",
+     "expected": "ConfigWithdrawn",
+     "got": "ConfigWithdrawn"
+    },
+    {
+     "attempt": "file",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "decide",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "escalate",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "admin decides",
+     "expected": null,
+     "got": null
+    },
+    {
+     "attempt": "final",
+     "expected": 5,
+     "got": 5
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "property": "An irreproducible answer cannot be upheld by its AI score alone",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "flagged",
+     "expected": true,
+     "got": true
+    },
+    {
+     "attempt": "uphold",
+     "expected": "CannotUpholdIrreproducible",
+     "got": "CannotUpholdIrreproducible"
+    },
+    {
+     "attempt": "own grade",
+     "expected": null,
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "property": "Escalation after the deadline; only the admin decides it",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "early",
+     "expected": "DecisionTimeNotOver",
+     "got": "DecisionTimeNotOver"
+    },
+    {
+     "attempt": "late reviewer",
+     "expected": "DecisionTimeOver",
+     "got": "DecisionTimeOver"
+    },
+    {
+     "attempt": "non-admin",
+     "expected": "NotAdmin",
+     "got": "NotAdmin"
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "property": "The history of every answer can be rebuilt from events",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "answers rebuilt (12)",
+     "expected": 0,
+     "got": 0
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "property": "Admin powers hand over in two steps",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "accept without nomination",
+     "expected": "NotPendingAdmin",
+     "got": "NotPendingAdmin"
+    },
+    {
+     "attempt": "old admin after",
+     "expected": "NotAdmin",
+     "got": "NotAdmin"
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "property": "Nothing on-chain reveals the answer text",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "transactions containing the text",
+     "expected": 0,
+     "got": 0
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "property": "Grades and AI scores cannot be read or brute-forced from the chain without the salt",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "grade values 0-100 matching the commitment with a guessed salt",
+     "expected": 0,
+     "got": 0
+    },
+    {
+     "attempt": "grade opens with the right salt",
+     "expected": true,
+     "got": true
+    },
+    {
+     "attempt": "wrong grade with the right salt",
+     "expected": false,
+     "got": false
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "property": "Salted answer hashes resist guessing the answer text",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "candidate texts matching the salted hash",
+     "expected": 0,
+     "got": 0
+    },
+    {
+     "attempt": "same attack on an unsalted hash (for comparison)",
+     "expected": 1,
+     "got": 1
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "property": "A revealed grade outside the scale is refused",
+   "holds": true,
+   "cases": [
+    {
+     "attempt": "reveal 101",
+     "expected": "ScoreOutOfRange",
+     "got": "ScoreOutOfRange"
+    }
+   ]
+  }
+ ],
+ "all_hold": true
+}

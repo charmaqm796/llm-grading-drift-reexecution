@@ -1,0 +1,10 @@
+{
+ "deploy": 1537236,
+ "recordAIGrade": 192219,
+ "validate": 101269,
+ "fileAppeal (no re-execution digest)": 40395,
+ "decide (uphold)": 44165,
+ "finalise": 36269,
+ "path: AI grade + validate + finalise (no appeal)": 329757,
+ "path: AI grade + validate + appeal + decide": 378048
+}

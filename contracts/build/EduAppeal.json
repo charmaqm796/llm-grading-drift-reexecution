@@ -1,0 +1,1052 @@
+{
+ "compiler": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+ "optimizer_runs": 200,
+ "evmVersion": "paris",
+ "abi": [
+  {
+   "inputs": [],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "BadState",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "CannotUpholdIrreproducible",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ConfigWithdrawn",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "DecisionTimeNotOver",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "DecisionTimeOver",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ExamClosed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotAdmin",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotEngine",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotGrader",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotPendingAdmin",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotReviewer",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotStudent",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "SameAsEngine",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "SameAsGrader",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ScoreOutOfRange",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "UnknownConfig",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "WindowClosed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "WindowOpen",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddress",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "student",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "answerHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "outputDigest",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "aiScore",
+     "type": "uint8"
+    }
+   ],
+   "name": "AIGradeRecorded",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "current",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "pending",
+     "type": "address"
+    }
+   ],
+   "name": "AdminTransferStarted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "previous",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "current",
+     "type": "address"
+    }
+   ],
+   "name": "AdminTransferred",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "reviewer",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bool",
+     "name": "upheld",
+     "type": "bool"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "grade",
+     "type": "uint8"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    }
+   ],
+   "name": "AppealDecided",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    }
+   ],
+   "name": "AppealEscalated",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "claimedDigest",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bool",
+     "name": "irreproducible",
+     "type": "bool"
+    }
+   ],
+   "name": "AppealFiled",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "ConfigRegistered",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "ConfigWithdrawnEvt",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "grade",
+     "type": "uint8"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    }
+   ],
+   "name": "EscalationDecided",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint64",
+     "name": "appealWindow",
+     "type": "uint64"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint64",
+     "name": "decisionTime",
+     "type": "uint64"
+    }
+   ],
+   "name": "ExamOpened",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "grade",
+     "type": "uint8"
+    }
+   ],
+   "name": "GradeFinalised",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "grader",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "grade",
+     "type": "uint8"
+    }
+   ],
+   "name": "GradeValidated",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "role",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bool",
+     "name": "allowed",
+     "type": "bool"
+    }
+   ],
+   "name": "RoleSet",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_SCORE",
+   "outputs": [
+    {
+     "internalType": "uint8",
+     "name": "",
+     "type": "uint8"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "ROLE_ENGINE",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "ROLE_GRADER",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "ROLE_REVIEWER",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "acceptAdmin",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "admin",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "name": "configRegistered",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "name": "configWithdrawn",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bool",
+     "name": "uphold",
+     "type": "bool"
+    },
+    {
+     "internalType": "uint8",
+     "name": "newGrade",
+     "type": "uint8"
+    },
+    {
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    }
+   ],
+   "name": "decide",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint8",
+     "name": "newGrade",
+     "type": "uint8"
+    },
+    {
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    }
+   ],
+   "name": "decideEscalation",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    }
+   ],
+   "name": "escalate",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "name": "exams",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "appealWindow",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "decisionTime",
+     "type": "uint64"
+    },
+    {
+     "internalType": "bool",
+     "name": "open",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint8",
+     "name": "reason",
+     "type": "uint8"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "claimedDigest",
+     "type": "bytes32"
+    }
+   ],
+   "name": "fileAppeal",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    }
+   ],
+   "name": "finalise",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    }
+   ],
+   "name": "getAnswer",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "enum EduAppeal.State",
+       "name": "state",
+       "type": "uint8"
+      },
+      {
+       "internalType": "bool",
+       "name": "irreproducible",
+       "type": "bool"
+      },
+      {
+       "internalType": "uint8",
+       "name": "aiScore",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "grade",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "validatedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "uint64",
+       "name": "appealedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "address",
+       "name": "student",
+       "type": "address"
+      },
+      {
+       "internalType": "address",
+       "name": "engine",
+       "type": "address"
+      },
+      {
+       "internalType": "address",
+       "name": "grader",
+       "type": "address"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "configHash",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "answerHash",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "outputDigest",
+       "type": "bytes32"
+      }
+     ],
+     "internalType": "struct EduAppeal.Answer",
+     "name": "",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "name": "isEngine",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "name": "isGrader",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "name": "isReviewer",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    }
+   ],
+   "name": "officialGrade",
+   "outputs": [
+    {
+     "internalType": "uint8",
+     "name": "",
+     "type": "uint8"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint64",
+     "name": "appealWindow",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "decisionTime",
+     "type": "uint64"
+    }
+   ],
+   "name": "openExam",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "pendingAdmin",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "address",
+     "name": "student",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "outputDigest",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint8",
+     "name": "aiScore",
+     "type": "uint8"
+    }
+   ],
+   "name": "recordAIGrade",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "registerConfig",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "role",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "internalType": "bool",
+     "name": "allowed",
+     "type": "bool"
+    }
+   ],
+   "name": "setRole",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newAdmin",
+     "type": "address"
+    }
+   ],
+   "name": "transferAdmin",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "exam",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "answerId",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint8",
+     "name": "grade",
+     "type": "uint8"
+    }
+   ],
+   "name": "validate",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "configHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "withdrawConfig",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "bytecode": "0x608060405234801561001057600080fd5b50600080546001600160a01b0319163390811782556040519091907ff8ccb027dfcd135e000e9d45e6cc2d662578a8825d4c45b5e32e0adf67e79ec6908290a3611a528061005f6000396000f3fe608060405234801561001057600080fd5b50600436106101a95760003560e01c806386ca5b14116100f9578063b71afc0111610097578063dd617fe411610071578063dd617fe41461046e578063f851a44014610481578063f9ce5a2814610494578063fdc6258a146104b457600080fd5b8063b71afc0114610421578063cd58645d14610448578063ce06273f1461045b57600080fd5b806391638ccb116100d357806391638ccb1461036f57806399341a8a146103825780639c7aba96146103eb578063aec9beb7146103fe57600080fd5b806386ca5b141461032657806388b45d6b14610339578063891e50401461035c57600080fd5b80635102575811610166578063617340421161014057806361734042146102c65780636a951316146102d957806375829def146102ec57806382522007146102ff57600080fd5b8063510257581461025b578063595157441461026e5780635f6a45461461029157600080fd5b806309dbdf16146101ae5780630e18b681146101e6578063140e590f146101f0578063267822471461020357806327ff62231461022e57806344b2650914610248575b600080fd5b6101d16101bc366004611648565b60036020526000908152604090205460ff1681565b60405190151581526020015b60405180910390f35b6101ee6104d7565b005b6101ee6101fe36600461166a565b61055a565b600154610216906001600160a01b031681565b6040516001600160a01b0390911681526020016101dd565b610236606481565b60405160ff90911681526020016101dd565b6101ee61025636600461169a565b6105c8565b6101ee6102693660046116e7565b6106c0565b6101d161027c36600461166a565b60066020526000908152604090205460ff1681565b6102b87f408ebdd15991a158e11bdc330490103683be8be3dcaf3b674806340fa7f8039481565b6040519081526020016101dd565b6101ee6102d4366004611713565b610840565b6101ee6102e7366004611745565b610942565b6101ee6102fa366004611648565b610ab4565b6102b87f77e774e7abc9c98f00ee4d456f52a0effdec3878c04ec64f4682bdddce783baa81565b6101ee610334366004611713565b610b57565b6101d161034736600461166a565b60056020526000908152604090205460ff1681565b6101ee61036a366004611778565b610c76565b61023661037d366004611713565b610eaa565b6103c361039036600461166a565b6007602052600090815260409020546001600160401b0380821691600160401b810490911690600160801b900460ff1683565b604080516001600160401b0394851681529390921660208401521515908201526060016101dd565b6101ee6103f93660046117cf565b610f15565b6101d161040c366004611648565b60026020526000908152604090205460ff1681565b6102b87fbc7594c22daadcbde6fe7c5e4e2f2d5966e1ecafeeeb82209b62000d005d6c3181565b6101ee61045636600461180c565b611095565b6101ee610469366004611852565b6111e2565b6101ee61047c36600461166a565b611402565b600054610216906001600160a01b031681565b6104a76104a2366004611713565b61149f565b6040516101dd91906118ed565b6101d16104c2366004611648565b60046020526000908152604090205460ff1681565b6001546001600160a01b031633146105025760405163058d9a1b60e01b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917ff8ccb027dfcd135e000e9d45e6cc2d662578a8825d4c45b5e32e0adf67e79ec691a3600080546001600160a01b03199081163317909155600180549091169055565b6000546001600160a01b0316331461058557604051637bfa4b9f60e01b815260040160405180910390fd5b600081815260056020526040808220805460ff191660011790555182917f6d639875d625f739311d0ecf86c683e67c70f6d3f95f8c9bcc6883eafecedcdc91a250565b6000546001600160a01b031633146105f357604051637bfa4b9f60e01b815260040160405180910390fd5b604080516060810182526001600160401b03808516825283811660208084019182526001848601908152600089815260079092529085902093518454925191511515600160801b0260ff60801b19928516600160401b026fffffffffffffffffffffffffffffffff19909416919094161791909117161790555183907f66cf5b5c54b12ddc7c233ef14a8ba0b1b67c9a4bf8ccbbb022b2503d2562d57c906106b390859085906001600160401b0392831681529116602082015260400190565b60405180910390a2505050565b3360009081526003602052604090205460ff166106f057604051630e8d503d60e41b815260040160405180910390fd5b6000600860006107008686611600565b8152602081019190915260400160002090506001815460ff16600581111561072a5761072a6118b5565b1461074857604051634291db1560e11b815260040160405180910390fd5b60028101546001600160a01b031633036107755760405163a20038a760e01b815260040160405180910390fd5b606460ff8316111561079a5760405163c3d20c6b60e01b815260040160405180910390fd5b80546003820180546001600160a01b031916339081179091556001600160401b034216640100000000026bffffffffffffffff000000001960ff861663010000008102919091166bffffffffffffffffff0000ff1990941693909317176002178355604080519182526020820192909252849186917f8ef6c5f8280d3f51c47a4ae80f322bbac17257534af7f53fdf9c78011c0ce7b4910160405180910390a350505050565b6000600860006108508585611600565b8152602081019190915260400160002090506002815460ff16600581111561087a5761087a6118b5565b1461089857604051634291db1560e11b815260040160405180910390fd5b60008381526007602052604090205481546108c7916001600160401b03908116916401000000009004166119e7565b6001600160401b031642116108ef5760405163a4229fab60e01b815260040160405180910390fd5b805460ff1916600517808255604051630100000090910460ff168152829084907fafb5d27636e81a20959f1b02e3d78d06a1d1f113d02746667722c4edeeff8c1d906020015b60405180910390a3505050565b6000546001600160a01b0316331461096d57604051637bfa4b9f60e01b815260040160405180910390fd5b7fbc7594c22daadcbde6fe7c5e4e2f2d5966e1ecafeeeb82209b62000d005d6c3183036109bd576001600160a01b0382166000908152600260205260409020805460ff1916821515179055610a76565b7f77e774e7abc9c98f00ee4d456f52a0effdec3878c04ec64f4682bdddce783baa8303610a0d576001600160a01b0382166000908152600360205260409020805460ff1916821515179055610a76565b7f408ebdd15991a158e11bdc330490103683be8be3dcaf3b674806340fa7f803948303610a5d576001600160a01b0382166000908152600460205260409020805460ff1916821515179055610a76565b604051634291db1560e11b815260040160405180910390fd5b816001600160a01b0316837f4de723edd2f6a791f2bd19eb7176f9f88e2ea289ae63cd2637f9e28a8f94f64583604051610935911515815260200190565b6000546001600160a01b03163314610adf57604051637bfa4b9f60e01b815260040160405180910390fd5b6001600160a01b038116610b065760405163d92e233d60e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917fe5cd1c804f1c9cc6d7009e4c0fb532f0e2d8863524c3323a6b3790c3f80bf25c9190a350565b600060086000610b678585611600565b8152602081019190915260400160002090506003815460ff166005811115610b9157610b916118b5565b14610baf57604051634291db1560e11b815260040160405180910390fd5b60018101546001600160a01b03163314610bdc5760405163971730a960e01b815260040160405180910390fd5b6000838152600760205260409020548154610c11916001600160401b03600160401b909104811691600160601b9004166119e7565b6001600160401b03164211610c3957604051631b482e3960e21b815260040160405180910390fd5b805460ff19166004178155604051829084907ff89e036a97bcc3b51eaa7058b484a4e93a82aba5e07e0b9f2a1874d07bf964bf90600090a3505050565b3360009081526004602052604090205460ff16610ca657604051631bed7fef60e21b815260040160405180910390fd5b600060086000610cb68888611600565b8152602081019190915260400160002090506003815460ff166005811115610ce057610ce06118b5565b14610cfe57604051634291db1560e11b815260040160405180910390fd5b60038101546001600160a01b03163303610d2b576040516360f7f67b60e01b815260040160405180910390fd5b6000868152600760205260409020548154610d60916001600160401b03600160401b909104811691600160601b9004166119e7565b6001600160401b0316421115610d8957604051632d3bea0960e11b815260040160405180910390fd5b838015610d9c57508054610100900460ff165b15610dba57604051637d7bfe5560e11b815260040160405180910390fd5b83610dfb57606460ff84161115610de45760405163c3d20c6b60e01b815260040160405180910390fd5b805463ff0000001916630100000060ff8516021781555b805460ff1916600517808255604080513381528615156020820152630100000090920460ff908116838301528416606083015251869188917f985f91fc9566e9c9091618ac5c2a8588c5f968c4cdf636eb908399057bc844eb916080908290030190a38054604051630100000090910460ff168152859087907fafb5d27636e81a20959f1b02e3d78d06a1d1f113d02746667722c4edeeff8c1d906020015b60405180910390a3505050505050565b60008060086000610ebb8686611600565b8152602081019190915260400160002090506005815460ff166005811115610ee557610ee56118b5565b14610f0357604051634291db1560e11b815260040160405180910390fd5b546301000000900460ff169392505050565b600060086000610f258787611600565b8152602081019190915260400160002090506002815460ff166005811115610f4f57610f4f6118b5565b14610f6d57604051634291db1560e11b815260040160405180910390fd5b60018101546001600160a01b03163314610f9a5760405163971730a960e01b815260040160405180910390fd5b6000858152600760205260409020548154610fc9916001600160401b03908116916401000000009004166119e7565b6001600160401b0316421115610ff257604051632f23cfcd60e01b815260040160405180910390fd5b60008215801590611007575081600601548314155b8254811515610100810261ff00196001600160401b034216600160601b021673ffffffffffffffff00000000000000000000ffff19909316929092179190911760031784556040805160ff881681526020810187905290810191909152909150859087907fee4f65e0fb78c89c748296104d26da4f57f31b0871fe8d32ad0ae80433d02f0690606001610e9a565b6000546001600160a01b031633146110c057604051637bfa4b9f60e01b815260040160405180910390fd5b6000600860006110d08787611600565b8152602081019190915260400160002090506004815460ff1660058111156110fa576110fa6118b5565b1461111857604051634291db1560e11b815260040160405180910390fd5b606460ff8416111561113d5760405163c3d20c6b60e01b815260040160405180910390fd5b805463ff0000ff191660ff19630100000060ff86811691820292909216929092176005178355604080519283529084166020830152859187917ffa66c09a48ce85c7a8617bc473a7cc0538899f3fc947cf2347e9552b619b488e910160405180910390a360405160ff84168152849086907fafb5d27636e81a20959f1b02e3d78d06a1d1f113d02746667722c4edeeff8c1d9060200160405180910390a35050505050565b3360009081526002602052604090205460ff166112125760405163027da19960e41b815260040160405180910390fd5b600087815260076020526040902054600160801b900460ff166112485760405163065586fd60e11b815260040160405180910390fd5b60008481526005602052604090205460ff16611277576040516335e9cb2960e01b815260040160405180910390fd5b60008481526006602052604090205460ff16156112a75760405163dd4215c760e01b815260040160405180910390fd5b606460ff821611156112cc5760405163c3d20c6b60e01b815260040160405180910390fd5b6001600160a01b0385166112f35760405163d92e233d60e01b815260040160405180910390fd5b6000600860006113038a8a611600565b8152602081019190915260400160009081209150815460ff16600581111561132d5761132d6118b5565b1461134b57604051634291db1560e11b815260040160405180910390fd5b8054600160ff841662010000810262ff00ff199093169290921781178355820180546001600160a01b0389166001600160a01b0319918216811790925560028401805490911633179055600483018790556005830186905560068301859055604080518881526020810188905290810186905260608101929092529088908a907f4625746815a7f064f5bda8cc7ac46a644b66a4744a405992192d82f02fe14d409060800160405180910390a45050505050505050565b6000546001600160a01b0316331461142d57604051637bfa4b9f60e01b815260040160405180910390fd5b60008181526005602052604090205460ff1661145c576040516335e9cb2960e01b815260040160405180910390fd5b600081815260066020526040808220805460ff191660011790555182917f1031ee1d2e2b9fbe9f363f84ec763c4b19712788427cc72f196747671e866f8291a250565b6040805161018081018252600080825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e081018290526101008101829052610120810182905261014081018290526101608101919091526008600061150e8585611600565b815260208101919091526040908101600020815161018081019092528054829060ff166005811115611542576115426118b5565b6005811115611553576115536118b5565b8152815461010080820460ff90811615156020850152620100008304811660408501526301000000830416606084015264010000000082046001600160401b039081166080850152600160601b90920490911660a083015260018301546001600160a01b0390811660c08401526002840154811660e08401526003840154169082015260048201546101208201526005820154610140820152600690910154610160909101529392505050565b604080516020808201949094528082019290925280518083038201815260609092019052805191012090565b80356001600160a01b038116811461164357600080fd5b919050565b60006020828403121561165a57600080fd5b6116638261162c565b9392505050565b60006020828403121561167c57600080fd5b5035919050565b80356001600160401b038116811461164357600080fd5b6000806000606084860312156116af57600080fd5b833592506116bf60208501611683565b91506116cd60408501611683565b90509250925092565b803560ff8116811461164357600080fd5b6000806000606084860312156116fc57600080fd5b83359250602084013591506116cd604085016116d6565b6000806040838503121561172657600080fd5b50508035926020909101359150565b8035801515811461164357600080fd5b60008060006060848603121561175a57600080fd5b8335925061176a6020850161162c565b91506116cd60408501611735565b600080600080600060a0868803121561179057600080fd5b85359450602086013593506117a760408701611735565b92506117b5606087016116d6565b91506117c3608087016116d6565b90509295509295909350565b600080600080608085870312156117e557600080fd5b84359350602085013592506117fc604086016116d6565b9396929550929360600135925050565b6000806000806080858703121561182257600080fd5b8435935060208501359250611839604086016116d6565b9150611847606086016116d6565b905092959194509250565b600080600080600080600060e0888a03121561186d57600080fd5b87359650602088013595506118846040890161162c565b9450606088013593506080880135925060a088013591506118a760c089016116d6565b905092959891949750929550565b634e487b7160e01b600052602160045260246000fd5b600681106118e957634e487b7160e01b600052602160045260246000fd5b9052565b6000610180820190506119018284516118cb565b6020830151611914602084018215159052565b506040830151611929604084018260ff169052565b50606083015161193e606084018260ff169052565b50608083015161195960808401826001600160401b03169052565b5060a083015161197460a08401826001600160401b03169052565b5060c083015161198f60c08401826001600160a01b03169052565b5060e08301516119aa60e08401826001600160a01b03169052565b50610100838101516001600160a01b0316908301526101208084015190830152610140808401519083015261016092830151929091019190915290565b6001600160401b03818116838216019080821115611a1557634e487b7160e01b600052601160045260246000fd5b509291505056fea26469706673582212202aa884a98eacc9f8437ece73cb760c12f3b4082a44bec372f6a07a537013f35f64736f6c63430008180033"
+}

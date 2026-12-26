@@ -1,0 +1,4 @@
+{"note": "Each mutant removes one check from EduAppeal.sol; fuzz_g3.py <MutN> 3000 1 must report a mismatch.",
+ "M1": {"removed": "reviewer must differ from the validating grader (SameAsGrader)", "detected_at_step": 131},
+ "M2": {"removed": "an irreproducible answer cannot be upheld (CannotUpholdIrreproducible)", "detected_at_step": 361},
+ "M3": {"removed": "appeal only within the window (WindowClosed)", "detected_at_step": 273}}
