@@ -2,9 +2,6 @@
 
 Code, data and raw outputs for a study under review.
 
-Code, data and raw outputs for the article *Can a committed AI grade be checked again? Version drift,
-re-execution and appeal in LLM-based assessment* (manuscript in preparation).
-
 The study asks three questions:
 
 - **G1 – drift.** When an open-weight grading model is replaced by its successor, how often does a pass/fail
