@@ -1,0 +1,6 @@
+model,outputs,read_from_digest,pct
+phi3-mini,4405,4402,99.9
+phi3.5-mini,4405,3697,83.9
+qwen2.5-7b,4405,4405,100.0
+qwen3-8b,4405,4405,100.0
+all,17620,16909,96.0
