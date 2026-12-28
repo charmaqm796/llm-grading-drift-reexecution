@@ -1,5 +1,5 @@
-"""Tests for EduAppealPrivate (grades and AI scores as salted commitments) and for salted answer hashes.
-Re-runs properties A1-A12 in their commitment form and adds three privacy properties P1-P3.
+"""Tests for EduAppealPrivate (grades and AI scores as salted commitments) and for salted answer hashes and output digests.
+Re-runs properties A1-A12 in their commitment form and adds four privacy properties P1-P4.
 Usage: python test_g3_private.py -> results/g3_private_properties.json, results/g3_private_gas.json"""
 import json, os, hashlib
 from web3 import Web3, EthereumTesterProvider
@@ -30,7 +30,7 @@ class Env:
         self.cfg = H("cfg-1"); self.cfg2 = H("cfg-2")
         self.tx(f.registerConfig(self.cfg), self.admin); self.tx(f.registerConfig(self.cfg2), self.admin)
         self.exam = H("SEC-101 final 2027"); self.tx(f.openExam(self.exam, WINDOW, DECIDE), self.admin)
-        self.digest = hashlib.sha256(b"4").digest(); self.n = 0; self.salts = {}
+        self.raw = "4"; self.dsalt = CL.new_salt(); self.digest = CL.output_digest(self.raw, self.dsalt); self.n = 0; self.salts = {}
     def rc(self, h): return self.w3.eth.get_transaction_receipt(h)
     def tx(self, fn, s): return self.rc(fn.transact({"from": s})).gasUsed
     def rev(self, fn, s, call=False):
@@ -92,10 +92,12 @@ rn = e.rev(f.recordAIGrade(ex, H("after"), e.student, e.cfg, Z, Z, Z), e.engine)
 e.travel(DECIDE + 10); re_ = e.rev(f.escalate(ex, c), e.student); ra = e.rev(f.decideEscalation(ex, c, e.cm(c, 2), 3), e.admin)
 check("A7", "Withdrawal blocks new AI grades but no appeal step", [("new AI grade", rn, "ConfigWithdrawn"), ("file", rf, None), ("decide", rd, None), ("escalate", re_, None), ("admin decides", ra, None), ("final", e.st(c), 5)])
 e.cfg = H("cfg-3"); e.tx(f.registerConfig(e.cfg), e.admin)
-a, _ = e.answer("Validated"); e.tx(f.fileAppeal(ex, a, 2, hashlib.sha256(b"5").digest()), e.student)
+a, _ = e.answer("Validated"); e.tx(f.fileAppeal(ex, a, 2, CL.output_digest("5", e.dsalt)), e.student)
+b, _ = e.answer("Validated"); e.tx(f.fileAppeal(ex, b, 2, CL.output_digest(e.raw, e.dsalt)), e.student)
 check("A8", "An irreproducible answer cannot be upheld by its AI score alone", [
     ("flagged", f.getAnswer(ex, a).call()[1], True), ("uphold", e.rev(f.decide(ex, a, True, Z, 1), e.reviewer), "CannotUpholdIrreproducible"),
-    ("own grade", e.rev(f.decide(ex, a, False, e.cm(a, 4), 4), e.reviewer), None)])
+    ("own grade", e.rev(f.decide(ex, a, False, e.cm(a, 4), 4), e.reviewer), None),
+    ("matching digest leaves the answer reproducible", f.getAnswer(ex, b).call()[1], False)])
 a, _ = e.answer("Appealed"); r_early = e.rev(f.escalate(ex, a), e.student); e.travel(DECIDE + 10)
 r_late = e.rev(f.decide(ex, a, True, Z, 1), e.reviewer); e.tx(f.escalate(ex, a), e.student); r_na = e.rev(f.decideEscalation(ex, a, Z, 1), e.reviewer)
 check("A9", "Escalation after the deadline; only the admin decides it", [("early", r_early, "DecisionTimeNotOver"), ("late reviewer", r_late, "DecisionTimeOver"), ("non-admin", r_na, "NotAdmin")])
@@ -138,6 +140,16 @@ check("P2", "Salted answer hashes resist guessing the answer text", [
     ("candidate texts matching the salted hash", salted_hit, 0), ("same attack on an unsalted hash (for comparison)", unsalted_hit, 1)])
 # P3: a revealed grade above the scale is refused
 check("P3", "A revealed grade outside the scale is refused", [("reveal 101", p.rev(g.verifyGrade(ex2, aid, 101, Z), None, call=True), "ScoreOutOfRange")])
+
+# P4: score-only outputs are short, so an observer can hash every candidate; the salt must defeat that attack
+outs = [f"{pre}{v}{post}" for v in range(6) for pre in ("", "Score: ") for post in ("", "\n", " ")]
+recorded = [bytes(lg.args.outputDigest) for lg in p.c.events.AIGradeRecorded().get_logs(from_block=0)]
+plain = hashlib.sha256(p.raw.encode()).digest()
+check("P4", "The output digest does not reveal a score-only output without the salt", [
+    ("candidate outputs matching the stored digest", sum(hashlib.sha256(o.encode()).digest() == stored[11] for o in outs), 0),
+    ("candidate outputs matching the digests in the event log", sum(hashlib.sha256(o.encode()).digest() in recorded for o in outs), 0),
+    ("same attack on an unsalted digest (for comparison)", sum(hashlib.sha256(o.encode()).digest() == plain for o in outs), 1),
+    ("holder of the salt can match a re-execution", CL.output_digest(p.raw, p.dsalt) == stored[11], True)])
 
 # Gas
 q = Env(); h = q.c.functions; gas = dict(q.gas); a = H("g1")

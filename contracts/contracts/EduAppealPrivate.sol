@@ -29,7 +29,7 @@ contract EduAppealPrivate {
         address grader;
         bytes32 configHash;    // H(model repo + commit, prompt SHA-256, decoding settings, environment fields)
         bytes32 answerHash;    // the answer text stays off-chain
-        bytes32 outputDigest;  // SHA-256 of the raw model output
+        bytes32 outputDigest;  // SHA-256 of a secret salt followed by the raw model output
     }
 
     uint8 public constant MAX_SCORE = 100;
@@ -145,7 +145,7 @@ contract EduAppealPrivate {
     }
 
     // ---- appeals ----
-    /// @param claimedDigest output digest of a re-execution of the committed run (0 if none)
+    /// @param claimedDigest digest of a re-execution of the committed run, under the same salt (0 if none)
     function fileAppeal(bytes32 exam, bytes32 answerId, uint8 reason, bytes32 claimedDigest) external {
         Answer storage a = answers[_key(exam, answerId)];
         if (a.state != State.Validated) revert BadState();

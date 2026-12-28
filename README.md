@@ -60,7 +60,11 @@ python analysis/analyze_g1.py results/S1/raw_outputs_S1_uid.jsonl results/S1/dat
 python analysis/analyze_g2.py results/S1/raw_outputs_S1_uid.jsonl results/S2/raw_outputs_S2.jsonl \
        results/S3/raw_outputs_S3.jsonl results/S4/raw_outputs_S4.jsonl results/analysis/g2
 
-# 4. Exploratory (not pre-registered): score with and without a justification
+# 4. Added after the plan: net shift, agreement with each human grader, attack on an unsalted digest
+python analysis/analyze_additions.py results/S1/raw_outputs_S1_uid.jsonl results/S1/data_all_uid.csv \
+       results/analysis/additions
+
+# 5. Exploratory (not pre-registered): score with and without a justification
 python analysis/analyze_modes.py results/S1/raw_outputs_S1_uid.jsonl results/S2/raw_outputs_S2.jsonl \
        results/analysis/exploratory
 ```
@@ -82,6 +86,12 @@ counted as fails, AR-ASAG question types) are not yet scripted here; the pass ma
    (E09, E12) appear twice with different reference answers. The cluster bootstrap uses the question text, so 79
    clusters; clustering by identifier (81 clusters) moves no interval bound by more than 0.1 percentage points.
 3. **Score scale.** Assignments E11 and E12 are graded out of 10 in that copy; scores were divided by 2.
+
+4. **Salted output digest (28 Dec 2026).** The per-answer output digest was an unsalted SHA-256. A score-only output
+   is usually one digit, so hashing 0 to 5 reads the score of 16,909 of the 17,620 S1 outputs (96.0%). The digest is
+   now salted (`contracts/client.py`) and tested (P4). The contract logic is unchanged; only comments changed.
+5. **Added intervals.** Cluster-bootstrap intervals for the net shift and for the change in model-human agreement
+   were added after the runs (`analysis/analyze_additions.py`).
 
 ## Data sources and licences
 

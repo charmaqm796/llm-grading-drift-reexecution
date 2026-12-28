@@ -1,0 +1,5 @@
+dataset,pair,n,fail_to_pass,pass_to_fail,net_shift_pp,ci_low,ci_high
+arasag,qwen,2132,285,22,12.3358,9.609,15.0236
+arasag,phi,2131,189,105,3.9418,1.1627,6.6797
+mohler,qwen,2273,221,49,7.5671,5.4521,9.9204
+mohler,phi,2273,61,24,1.6278,0.6905,2.6702

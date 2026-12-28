@@ -17,8 +17,8 @@ model is withdrawn while two appeals are open. Passing tests are evidence, not a
 ## Additional checks
 
 - `contracts/EduAppealPrivate.sol`: same rules, but grades and AI scores are stored as salted commitments
-  (`client.py` computes them and the salted answer hash). `python test_g3_private.py` re-runs A1–A12 and adds
-  privacy properties P1–P3.
+  (`client.py` computes them, the salted answer hash and the salted output digest). `python test_g3_private.py` re-runs A1–A12 and adds
+  privacy properties P1–P4. P4 checks that a score-only output cannot be recovered by hashing candidate outputs.
 - `python fuzz_g3.py <EduAppeal|EduAppealPrivate> 3000 <seed>`: differential fuzzing against a reference model of
   the rules (random actions by random accounts; the contract must accept exactly what the model accepts and hold
   the same state). Seeds 1–3 for both contracts are logged in `results/fuzz_log.jsonl`.
