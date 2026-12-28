@@ -1,4 +1,6 @@
-# Can a committed AI grade be checked again?
+# Research code and data
+
+Code, data and raw outputs for a study under review.
 
 Code, data and raw outputs for the article *Can a committed AI grade be checked again? Version drift,
 re-execution and appeal in LLM-based assessment* (manuscript in preparation).
